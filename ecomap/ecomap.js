@@ -248,4 +248,19 @@ fetch(`${B}/data/map.json`).then(r => r.json()).then(m => {
 }).catch(() => { mapBox.insertAdjacentHTML('afterbegin', '<p style="padding:40px;text-align:center">지도를 불러오지 못했습니다. 새로고침해 주세요.</p>'); });
 
 selectZone(0);
+
+/* 위로 가기 */
+const topBtn = document.getElementById('eco-top');
+let topOn = false;
+const onScroll = () => {
+  const on = window.scrollY > 700;
+  if (on === topOn) return; topOn = on;
+  if (on) { topBtn.hidden = false; requestAnimationFrame(() => topBtn.classList.add('show')); }
+  else { topBtn.classList.remove('show'); setTimeout(() => { if (!topOn) topBtn.hidden = true; }, 200); }
+};
+window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+topBtn.addEventListener('click', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+});
 }
