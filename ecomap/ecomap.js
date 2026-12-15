@@ -28,7 +28,7 @@ function openRecord(id) {
       <h2>${esc(r.name)}${r.sub ? `<span>(${esc(r.sub)})</span>` : ''}${r.en ? `<span>${esc(r.en)}</span>` : ''}</h2>
       <button class="x" aria-label="닫기">×</button></div>
     <div class="db">
-      <img src="${img('species/' + r.photo + '.webp')}" alt="${esc(r.name)} 서식처 위성사진과 현장 사진" width="1000" height="364">
+      <img src="${img('species/' + r.photo + '.webp')}" alt="${esc(r.name)} 서식처 위성사진과 현장 사진" width="1000" height="364" data-pic="${img('species/' + r.photo + '.webp')}" data-cap="${esc(r.name)} · ${esc(r.habitat)}" style="cursor:zoom-in">
       <dl>
         <dt>서식처</dt><dd>${esc(r.habitat)}</dd>
         <dt>위치(지번)</dt><dd>${r.address.map(esc).join('<br>')}</dd>
@@ -46,6 +46,7 @@ function openRecord(id) {
       </div>
     </div>`;
   if (!dlg.open) dlg.showModal();
+  dlg.focus();
   dlg.scrollTop = 0;
 }
 function openPic(src, cap) {

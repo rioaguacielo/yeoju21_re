@@ -2,6 +2,7 @@
 .eco{--g:#2f8f46;--gd:#1d5e2e;--gk:#153f22;--lime:#8dc63f;--river:#3b8fc6;--riverd:#1f5f8f;--sun:#f2b632;--paper:#f7f8f4;--card:#fff;--ink:#1c2420;--mut:#5b6660;--line:#e1e6df;
   color:var(--ink);word-break:keep-all}
 .eco *{box-sizing:border-box;min-width:0}
+.eco img{max-width:100%;height:auto}
 .eco button{font:inherit;color:inherit;cursor:pointer}
 .eco [id]{scroll-margin-top:100px}
 .eco :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -122,6 +123,7 @@
 
 /* 상세 창 */
 .eco-dlg{border:0;padding:0;border-radius:18px;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.eco-dlg:focus{outline:none}
 .eco-dlg::backdrop{background:rgba(14,32,20,.62)}
 .eco-dlg .dh{position:sticky;top:0;background:var(--gd);color:#fff;padding:16px 56px 14px 22px;z-index:1}
 .eco-dlg .dh small{color:#bfe0c6;font-size:13px}
@@ -129,7 +131,7 @@
 .eco-dlg .dh h2 span{font-family:Pretendard,sans-serif;font-size:15px;font-weight:500;color:#cfe8d4;margin-left:6px}
 .eco-dlg .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1}
 .eco-dlg .db{padding:18px 22px 24px}
-.eco-dlg .db>img{width:100%;border-radius:12px;margin-bottom:16px}
+.eco-dlg .db>img{width:100%;height:auto;aspect-ratio:1000/364;object-fit:contain;border-radius:12px;margin-bottom:16px}
 .eco-dlg dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:0 0 16px;font-size:15px}
 .eco-dlg dt{color:var(--mut)}
 .eco-dlg dd{margin:0;font-weight:600}
