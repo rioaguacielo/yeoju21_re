@@ -109,7 +109,7 @@ root.addEventListener('click', e => {
   if (t.dataset.pic) return openPic(t.dataset.pic, t.dataset.cap || '');
   if (t.dataset.zone) { if (t.closest('svg')) select('namhan'); selectZone(+t.dataset.zone, !!t.dataset.go); }
   if (t.dataset.region) select(t.dataset.region, true);
-  if (t.dataset.go) { if (dlg.open) dlg.close(); document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'}); }
+  if (t.dataset.go) { if (dlg.open) dlg.close(); const g = t.dataset.go; if (g === 'donghak' || g === 'jurok') { tab(g); document.getElementById('special').scrollIntoView({behavior:'smooth'}); } else document.getElementById(g)?.scrollIntoView({behavior:'smooth'}); }
 });
 
 /* 기록 카드 */
@@ -133,6 +133,17 @@ function gallery(key, elId) {
 gallery('namhan', 'eco-gal-namhan');
 gallery('donghak', 'eco-gal-donghak');
 gallery('jurok', 'eco-gal-jurok');
+
+/* 특별 조사지 탭 */
+const tabs = [...document.querySelectorAll('.eco-tabs [role=tab]')];
+function tab(id) {
+  tabs.forEach(b => { const on = b.getAttribute('aria-controls') === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+}
+tabs.forEach((b, i) => {
+  b.addEventListener('click', () => tab(b.getAttribute('aria-controls')));
+  b.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; tab(n.getAttribute('aria-controls')); n.focus(); });
+});
+tab('donghak');
 
 /* 남한강 영역 */
 const zoneBox = document.getElementById('eco-zones');

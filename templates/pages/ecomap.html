@@ -39,6 +39,12 @@
   </div>
 </div></section>
 
+<section class="eco-arch" id="archive"><div class="wrap">
+  <h2>여주 생태 자료 모아보기</h2>
+  <p>위에서 고른 지역과 상관없이, 여주 전체에서 모은 조사 자료를 한곳에 정리했습니다.</p>
+  <nav class="eco-jump" aria-label="자료 바로가기"><a href="#records">수목·식물 조사 기록 12건</a><a href="#namhan">남한강 6영역 23종</a><a href="#special">특별 조사지 41종</a></nav>
+</div></section>
+
 <section class="eco-sec alt" id="records"><div class="wrap">
   <h2>수목·식물 조사 기록</h2>
   <p class="lead">서식처, 지번, 조사자와 함께 현재 상태와 보완이 필요한 점을 기록했습니다. 카드를 누르면 자세한 내용과 위치 안내가 열립니다.</p>
@@ -55,14 +61,18 @@
   <div class="eco-gal" id="eco-gal-namhan"></div>
 </div></section>
 
-<section class="eco-sec" id="geumsa-spots"><div class="wrap eco-two">
-  <div id="donghak">
-    <h2>금사면 · 동학의 길</h2>
+<section class="eco-sec" id="special"><div class="wrap">
+  <h2>특별 조사지</h2>
+  <p class="lead">읍면동 조사와 따로, 특정 길과 계곡을 걸으며 만난 들꽃과 나무를 기록했습니다.</p>
+  <div class="eco-tabs" role="tablist" aria-label="특별 조사지 고르기">
+    <button role="tab" id="tab-donghak" aria-controls="donghak" aria-selected="true">동학의 길 <small>금사면 · 14종</small></button>
+    <button role="tab" id="tab-jurok" aria-controls="jurok" aria-selected="false">주록리계곡 <small>금사면 · 27종</small></button>
+  </div>
+  <div role="tabpanel" id="donghak" aria-labelledby="tab-donghak">
     <p class="lead">금사면 동학의 길을 따라 걸으며 만난 들꽃과 나무입니다.</p>
     <div class="eco-gal" id="eco-gal-donghak"></div>
   </div>
-  <div id="jurok">
-    <h2>금사면 · 주록리계곡</h2>
+  <div role="tabpanel" id="jurok" aria-labelledby="tab-jurok" hidden>
     <p class="lead">금사면 주록리계곡 숲에서 자라는 제비꽃, 현호색, 개별꽃 등을 기록했습니다.</p>
     <div class="eco-gal" id="eco-gal-jurok"></div>
   </div>
