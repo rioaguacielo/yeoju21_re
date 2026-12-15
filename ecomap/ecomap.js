@@ -51,8 +51,56 @@ function openRecord(id) {
 }
 function openPic(src, cap) {
   dlg.className = 'eco-dlg pic';
-  dbody.innerHTML = `<button class="x" aria-label="닫기">×</button><img src="${src}" alt="${esc(cap)}"><p>${esc(cap)}</p>`;
+  dbody.innerHTML = `<button class="x" aria-label="닫기">×</button>
+    <div class="zv"><img src="${src}" alt="${esc(cap)}" draggable="false"></div>
+    <div class="zc"><button data-zm="-" aria-label="축소">−</button><span class="zp">100%</span><button data-zm="+" aria-label="확대">+</button><button data-zm="0">원래대로</button></div>
+    <p>${esc(cap)}</p><p class="zh">Ctrl + 마우스 휠로 확대·축소 · 끌어서 이동 · 두 번 눌러 확대 (폰은 두 손가락으로)</p>`;
   if (!dlg.open) dlg.showModal();
+  dlg.focus();
+  zoomer(dbody.querySelector('.zv'), dbody.querySelector('.zp'));
+}
+function zoomer(vp, label) {
+  const im = vp.querySelector('img');
+  let s = 1, tx = 0, ty = 0;
+  const pts = new Map(); let last = null, pinch = null;
+  const apply = () => {
+    const w = vp.clientWidth, h = vp.clientHeight;
+    tx = Math.min(0, Math.max(w - w * s, tx)); ty = Math.min(0, Math.max(h - h * s, ty));
+    im.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+    label.textContent = Math.round(s * 100) + '%';
+    vp.classList.toggle('zoomed', s > 1);
+  };
+  const zoomAt = (ns, px, py) => {
+    ns = Math.min(8, Math.max(1, ns));
+    tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns; apply();
+  };
+  const local = e => { const r = vp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  vp.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !e.metaKey && s === 1) return;
+    e.preventDefault();
+    const [x, y] = local(e);
+    if (e.ctrlKey || e.metaKey) zoomAt(s * Math.exp(-e.deltaY * 0.0025), x, y);
+    else { tx -= e.deltaX; ty -= e.deltaY; apply(); }
+  }, {passive: false});
+  vp.addEventListener('dblclick', e => { const [x, y] = local(e); zoomAt(s > 1 ? 1 : 2.5, x, y); });
+  vp.addEventListener('pointerdown', e => { vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); last = local(e); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0]-b[0], a[1]-b[1]), s}; } });
+  vp.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = local(e); pts.set(e.pointerId, p);
+    if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()];
+      zoomAt(pinch.s * Math.hypot(a[0]-b[0], a[1]-b[1]) / pinch.d, (a[0]+b[0]) / 2, (a[1]+b[1]) / 2);
+    } else if (pts.size === 1 && last && s > 1) { tx += p[0] - last[0]; ty += p[1] - last[1]; apply(); }
+    last = p;
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; last = pts.size ? [...pts.values()][0] : null; };
+  vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+  dbody.querySelector('.zc').addEventListener('click', e => {
+    const b = e.target.closest('[data-zm]'); if (!b) return;
+    const c = [vp.clientWidth / 2, vp.clientHeight / 2];
+    if (b.dataset.zm === '0') { s = 1; tx = ty = 0; apply(); } else zoomAt(s * (b.dataset.zm === '+' ? 1.5 : 1 / 1.5), ...c);
+  });
+  apply();
 }
 root.addEventListener('click', e => {
   const t = e.target.closest('[data-rec],[data-pic],[data-go],[data-region],[data-zone]');

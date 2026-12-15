@@ -148,6 +148,13 @@
 .eco-dlg .acts a,.eco-dlg .acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;border:0;text-decoration:none}
 .eco-dlg .acts button{background:#eef3ec;color:var(--gd)}
 .eco-dlg.pic{width:auto;max-width:calc(100vw - 24px);background:transparent;box-shadow:none}
-.eco-dlg.pic img{max-width:min(92vw,1100px);max-height:82vh;border-radius:12px;display:block;margin:auto;background:#fff}
-.eco-dlg.pic p{color:#fff;text-align:center;font-size:17px;font-weight:700;margin:10px 0 0}
+.eco-dlg.pic .zv{width:min(94vw,1200px);height:min(78vh,900px);overflow:hidden;background:#fff;border-radius:12px;touch-action:none;cursor:zoom-in;position:relative}
+.eco-dlg.pic .zv.zoomed{cursor:grab}
+.eco-dlg.pic .zv.zoomed:active{cursor:grabbing}
+.eco-dlg.pic .zv img{width:100%;height:100%;max-width:none;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none;display:block}
+.eco-dlg.pic .zc{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.eco-dlg.pic .zc button{min-width:44px;height:40px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--gk);font-weight:700;font-size:17px}
+.eco-dlg.pic .zc span{color:#fff;font-weight:700;min-width:54px;text-align:center}
+.eco-dlg.pic p{color:#fff;text-align:center;font-size:17px;font-weight:700;margin:8px 0 0}
+.eco-dlg.pic p.zh{font-size:13px;font-weight:500;color:#d6e4d9;margin-top:2px}
 .eco-dlg.pic .x{position:fixed;right:16px;top:16px;background:rgba(0,0,0,.5)}
