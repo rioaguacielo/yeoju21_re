@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set nav = "ecomap" %}
+{% block title %}여주 디지털 생태지도{% endblock %}
+{% block main %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<link rel="stylesheet" href="{{ base }}/ecomap/ecomap.css?v={{ build_id }}">
+<div class="eco" id="eco" data-base="{{ base }}/ecomap">
+<section class="eco-hero"><div class="wrap">
+  <div class="crumb">생태지도</div>
+  <h1>여주 디지털 생태지도</h1>
+  <p>여주의 읍·면·동과 남한강을 따라 시민 조사단이 기록한 나무와 들꽃을 지도에서 찾아보세요. 지역을 누르면 그곳의 조사 기록과 생태 일러스트 지도가 열립니다.</p>
+  <div class="eco-stats">
+    <div><b>12<small>곳</small></b>읍·면·동</div>
+    <div><b>12<small>건</small></b>수목·식물 조사 기록</div>
+    <div><b>23<small>종</small></b>남한강 6영역</div>
+    <div><b>41<small>종</small></b>동학의 길 · 주록리계곡</div>
+  </div>
+</div></section>
+
+<section class="eco-atlas" aria-label="생태지도"><div class="wrap">
+  <div class="eco-chips" id="eco-chips" role="group" aria-label="지역 고르기"></div>
+  <div class="eco-grid">
+    <div class="eco-map" id="eco-map">
+      <div class="eco-tip"></div>
+      <div class="eco-legend"><span><i style="background:#3b8fc6"></i>남한강·하천</span><span><i style="background:#e58a54"></i>고속국도</span><span><i style="background:#eeb75c"></i>국도</span><span><i style="background:#f5d48a"></i>지방도</span><span><i style="background:repeating-linear-gradient(90deg,#555 0 5px,transparent 5px 9px)"></i>철도</span><span><i style="background:#3b8fc6;width:12px;height:12px;border-radius:50%"></i>남한강 조사 영역</span></div>
+    </div>
+    <aside class="eco-panel" id="eco-panel" aria-live="polite">
+      <div class="ph"><small>여주시 읍·면·동</small><h2>지역을 골라 보세요</h2></div>
+      <div class="pb">
+        <p>지도에서 읍·면·동을 누르거나 위의 이름을 고르면 그 지역의 조사 기록, 특별 조사지, 생태 일러스트 지도를 볼 수 있습니다.</p>
+        <h3>먼저 둘러보기</h3>
+        <button class="eco-link" data-region="gangcheon">강천면 · 강천섬의 단양쑥부쟁이와 은행나무<span>›</span></button>
+        <button class="eco-link" data-region="ohak">오학동 · 신륵사와 소지개 숲의 노거수<span>›</span></button>
+        <button class="eco-link" data-region="geumsa">금사면 · 동학의 길과 주록리계곡<span>›</span></button>
+        <button class="eco-link r" data-region="namhan">남한강 · 6개 영역의 강가 식물<span>›</span></button>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="eco-sec alt" id="records"><div class="wrap">
+  <h2>수목·식물 조사 기록</h2>
+  <p class="lead">서식처, 지번, 조사자와 함께 현재 상태와 보완이 필요한 점을 기록했습니다. 카드를 누르면 자세한 내용과 위치 안내가 열립니다.</p>
+  <div class="eco-cards" id="eco-cards"></div>
+</div></section>
+
+<section class="eco-sec river" id="namhan"><div class="wrap">
+  <h2>남한강 6영역 서식 생태종</h2>
+  <p class="lead">이포보 하류에서 바위늪구비(강천섬)까지, 남한강 물길을 따라 여섯 곳에서 강가 식물을 조사했습니다.</p>
+  <div class="eco-strip"><img src="{{ base }}/ecomap/img/maps/namhan_zone.webp" alt="남한강 조사 6영역 위치 지도" loading="lazy" width="1600" height="284"></div>
+  <div class="eco-zones" id="eco-zones" role="group" aria-label="영역 고르기"></div>
+  <div class="eco-filter" id="eco-zone-note"></div>
+  <div class="eco-gal" id="eco-gal-namhan"></div>
+</div></section>
+
+<section class="eco-sec" id="geumsa-spots"><div class="wrap eco-two">
+  <div id="donghak">
+    <h2>금사면 · 동학의 길</h2>
+    <p class="lead">금사면 동학의 길을 따라 걸으며 만난 들꽃과 나무입니다.</p>
+    <div class="eco-gal" id="eco-gal-donghak"></div>
+  </div>
+  <div id="jurok">
+    <h2>금사면 · 주록리계곡</h2>
+    <p class="lead">금사면 주록리계곡 숲에서 자라는 제비꽃, 현호색, 개별꽃 등을 기록했습니다.</p>
+    <div class="eco-gal" id="eco-gal-jurok"></div>
+  </div>
+</div></section>
+
+<div class="wrap eco-credit">
+  <p>조사 자료: 여주시지속가능발전협의회 디지털생태지도 조사단 · 식물 소개글은 각 항목에 적힌 백과사전 출처를 따릅니다.</p>
+  <p>지도 데이터: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors (ODbL) · 행정동 경계: 통계청 SGIS(공공누리 제1유형), <a href="https://github.com/vuski/admdongkor" rel="noopener">vuski/admdongkor</a> (CC BY 4.0)</p>
+  <p>여주의 보호수 목록은 <a href="https://yeojucc.kr/arc_02" rel="noopener">여주의 보호수 페이지</a>에서 볼 수 있습니다.</p>
+</div>
+
+<dialog class="eco-dlg" id="eco-dlg" aria-label="상세 정보"><div class="dc"></div></dialog>
+</div>
+
+<script src="{{ base }}/ecomap/data/species.js?v={{ build_id }}"></script>
+<script src="{{ base }}/ecomap/ecomap.js?v={{ build_id }}"></script>
+{% endblock %}

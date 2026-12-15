@@ -1,0 +1,149 @@
+/* 여주 디지털 생태지도 — yeoju21_re 페이지용 스타일 (.eco 안에서만 적용) */
+.eco{--g:#2f8f46;--gd:#1d5e2e;--gk:#153f22;--lime:#8dc63f;--river:#3b8fc6;--riverd:#1f5f8f;--sun:#f2b632;--paper:#f7f8f4;--card:#fff;--ink:#1c2420;--mut:#5b6660;--line:#e1e6df;
+  color:var(--ink);word-break:keep-all}
+.eco *{box-sizing:border-box;min-width:0}
+.eco button{font:inherit;color:inherit;cursor:pointer}
+.eco [id]{scroll-margin-top:100px}
+.eco :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.eco .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){.eco *,.eco *::before,.eco *::after{animation:none!important;transition:none!important}}
+
+/* 머리 */
+.eco-hero{background:var(--gk);color:#eef5ee;padding:44px 0 36px;position:relative;overflow:hidden}
+.eco-hero .crumb{font-size:14px;color:#a9c7af}
+.eco-hero h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,50px);line-height:1.08;margin:.2em 0 .35em;font-weight:700;letter-spacing:-.01em}
+.eco-hero p{max-width:62ch;color:#cfe0d2;font-size:17px;margin:0}
+.eco-stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;position:relative;z-index:1}
+.eco-stats div{font-size:14px;color:#a9c7af}
+.eco-stats b{display:block;font-size:30px;line-height:1.1;color:#fff;font-weight:800}
+.eco-stats b small{font-size:15px;font-weight:600;color:var(--lime);margin-left:2px}
+
+/* 아틀라스 */
+.eco-atlas{background:linear-gradient(#eaf1e6,#f7f8f4 70%);padding:28px 0 40px}
+.eco-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.eco-chips button{border:1px solid #cfdacb;background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px;transition:.15s}
+.eco-chips button:hover{border-color:var(--g);color:var(--gd)}
+.eco-chips button[aria-pressed=true]{background:var(--gd);border-color:var(--gd);color:#fff}
+.eco-chips button.river{border-color:#b8d6ea;color:var(--riverd)}
+.eco-chips button.river[aria-pressed=true]{background:var(--riverd);border-color:var(--riverd);color:#fff}
+.eco-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.eco-grid{grid-template-columns:minmax(0,1fr)}}
+.eco-map{background:#fff;border-radius:18px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(21,63,34,.35);padding:8px;position:relative}
+.eco-map svg{display:block;width:100%;height:auto}
+.eco-map .rg{cursor:pointer;transition:fill .18s,opacity .18s}
+.eco-map .rg:hover{filter:brightness(1.06)}
+.eco-map .rg:focus,.eco-map .zn:focus{outline:none}
+.eco-map .rg:focus-visible{stroke:#f2b632;stroke-width:4}
+.eco-map .rg.on{fill:var(--g)!important}
+.eco-map.sel .rg:not(.on){opacity:.55}
+.eco-map .lbl{font:800 22px/1 Pretendard,sans-serif;fill:#22462c;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;pointer-events:none;text-anchor:middle}
+.eco-map .lbl.on{fill:#fff;stroke:var(--gd)}
+.eco-map .pk{font:600 14px Pretendard,sans-serif;fill:#6b5a3a;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.eco-map .zn{cursor:pointer}
+.eco-map .zn circle{fill:var(--river);stroke:#fff;stroke-width:2.5}
+.eco-map .zn text{font:800 17px Pretendard,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.eco-map .zn:hover circle,.eco-map .zn.on circle{fill:var(--sun)}
+.eco-map .zn.on text{fill:var(--gk)}
+.eco-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);padding:8px 10px 4px}
+.eco-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.eco-tip{position:absolute;pointer-events:none;background:var(--gk);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;opacity:0;transform:translate(-50%,-130%);transition:opacity .12s;white-space:nowrap}
+
+/* 패널 */
+.eco-panel{background:#fff;border-radius:18px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(21,63,34,.35);overflow:hidden;position:sticky;top:96px}
+@media(max-width:900px){.eco-panel{position:static}}
+.eco-panel .ph{background:var(--gd);color:#fff;padding:18px 20px 16px}
+.eco-panel .ph.river{background:var(--riverd)}
+.eco-panel .ph small{color:#bfe0c6;font-size:13px}
+.eco-panel .ph.river small{color:#cfe6f5}
+.eco-panel .ph h2{font-family:'Gowun Batang',serif;font-size:30px;line-height:1.1;margin:4px 0 0}
+.eco-panel .pb{padding:16px 20px 20px;max-height:70vh;overflow:auto}
+@media(max-width:900px){.eco-panel .pb{max-height:none}}
+.eco-panel h3{font-size:15px;color:var(--gd);margin:16px 0 8px}
+.eco-panel h3:first-child{margin-top:0}
+.eco-panel p{margin:0 0 8px;color:var(--mut);font-size:15px}
+.eco-illus{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#f3f6f0;padding:6px;margin-top:4px}
+.eco-illus img{width:100%;max-height:300px;object-fit:contain}
+.eco-illus span{display:block;font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+.eco-rec{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}
+.eco-rec:first-of-type{border-top:0}
+.eco-rec img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.eco-rec b{display:block;font-size:16px}
+.eco-rec span{display:block;font-size:13px;color:var(--mut);line-height:1.4}
+.eco-rec:hover b{color:var(--g)}
+.eco-link{display:flex;justify-content:space-between;align-items:center;width:100%;background:#f1f6ee;border:0;border-radius:10px;padding:11px 14px;margin-top:6px;font-weight:600;color:var(--gd);text-align:left}
+.eco-link.r{background:#eaf3f9;color:var(--riverd)}
+.eco-link:hover{filter:brightness(.97)}
+.eco-empty{background:#fbf7ea;border-radius:10px;padding:12px 14px;font-size:14px;color:#6d5a1e}
+
+/* 공통 섹션 */
+.eco-sec{padding:52px 0}
+.eco-sec.alt{background:#fff}
+.eco-sec.river{background:#eef5fa}
+.eco-sec h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;color:var(--gk)}
+.eco-sec.river h2{color:#123c5c}
+.eco-sec .lead{color:var(--mut);margin:0 0 22px;max-width:70ch}
+
+/* 기록 카드 */
+.eco-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.eco-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+.eco-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(21,63,34,.45)}
+.eco-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.eco-card div{padding:12px 14px 14px}
+.eco-card b{font-size:18px;display:block}
+.eco-card em{font-style:normal;font-size:12px;font-weight:700;color:var(--gd);background:#e6f2e2;border-radius:4px;padding:2px 6px;margin-right:4px}
+.eco-card em.red{background:#fde7e2;color:#a3341c}
+.eco-card span{display:block;font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+
+/* 남한강 */
+.eco-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:18px 0 24px}
+.eco-zone{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #cfe2ee;border-radius:12px;padding:12px 14px;text-align:left}
+.eco-zone i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--river);color:#fff;font-weight:800;display:grid;place-items:center}
+.eco-zone b{display:block;font-size:15px}
+.eco-zone span{font-size:12px;color:var(--mut)}
+.eco-zone[aria-pressed=true]{border-color:var(--riverd);box-shadow:inset 0 0 0 1px var(--riverd)}
+.eco-zone[aria-pressed=true] i{background:var(--sun);color:var(--gk)}
+.eco-strip{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #cfe2ee}
+.eco-strip img{width:100%}
+.eco-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+
+/* 갤러리 */
+.eco-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.eco-ph{background:#fff;border:0;padding:0;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 1px 0 var(--line)}
+.eco-ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .25s}
+.eco-ph:hover img{transform:scale(1.05)}
+.eco-ph b{display:block;font-size:15px;padding:8px 6px 2px}
+.eco-ph span{display:block;font-size:12px;color:var(--riverd);padding:0 6px 10px}
+.eco-ph[hidden]{display:none}
+.eco-two{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+
+.eco-credit{font-size:13px;color:var(--mut);padding:26px 0 40px;border-top:1px solid var(--line)}
+.eco-credit p{margin:0 0 4px}
+.eco-credit a{color:var(--gd);text-decoration:underline}
+
+/* 상세 창 */
+.eco-dlg{border:0;padding:0;border-radius:18px;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.eco-dlg::backdrop{background:rgba(14,32,20,.62)}
+.eco-dlg .dh{position:sticky;top:0;background:var(--gd);color:#fff;padding:16px 56px 14px 22px;z-index:1}
+.eco-dlg .dh small{color:#bfe0c6;font-size:13px}
+.eco-dlg .dh h2{font-family:'Gowun Batang',serif;font-size:28px;margin:2px 0 0;line-height:1.15}
+.eco-dlg .dh h2 span{font-family:Pretendard,sans-serif;font-size:15px;font-weight:500;color:#cfe8d4;margin-left:6px}
+.eco-dlg .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1}
+.eco-dlg .db{padding:18px 22px 24px}
+.eco-dlg .db>img{width:100%;border-radius:12px;margin-bottom:16px}
+.eco-dlg dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:0 0 16px;font-size:15px}
+.eco-dlg dt{color:var(--mut)}
+.eco-dlg dd{margin:0;font-weight:600}
+.eco-dlg h3{font-size:16px;color:var(--gd);margin:18px 0 6px}
+.eco-dlg .db p{margin:0 0 10px;font-size:16px;line-height:1.75}
+.eco-dlg .lead2{font-weight:700;color:var(--gk)}
+.eco-dlg ul{margin:0;padding-left:1.2em}
+.eco-dlg li{margin-bottom:4px}
+.eco-dlg .stat{background:#fbf7ea;border-radius:12px;padding:12px 16px}
+.eco-dlg .src{font-size:13px;color:var(--mut)}
+.eco-dlg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.eco-dlg .acts a,.eco-dlg .acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;border:0;text-decoration:none}
+.eco-dlg .acts button{background:#eef3ec;color:var(--gd)}
+.eco-dlg.pic{width:auto;max-width:calc(100vw - 24px);background:transparent;box-shadow:none}
+.eco-dlg.pic img{max-width:min(92vw,1100px);max-height:82vh;border-radius:12px;display:block;margin:auto;background:#fff}
+.eco-dlg.pic p{color:#fff;text-align:center;font-size:17px;font-weight:700;margin:10px 0 0}
+.eco-dlg.pic .x{position:fixed;right:16px;top:16px;background:rgba(0,0,0,.5)}

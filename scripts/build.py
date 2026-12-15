@@ -20,7 +20,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 KST = dt.timezone(dt.timedelta(hours=9))
-STATIC_DIRS = ["css", "images", "uploads"]
+STATIC_DIRS = ["css", "images", "uploads", "ecomap"]
 
 
 def load_site():
@@ -164,7 +164,7 @@ def main():
         p.write_text(html, encoding="utf-8")
 
     # 고정 페이지
-    page_out = {"home": "index.html", "about": "about.html", "sdgs": "sdgs.html", "action": "action.html", "rule": "rule.html", "404": "404.html"}
+    page_out = {"home": "index.html", "about": "about.html", "sdgs": "sdgs.html", "action": "action.html", "rule": "rule.html", "ecomap": "ecomap.html", "404": "404.html"}
     for name, out in page_out.items():
         tpl = ROOT / "templates" / "pages" / f"{name}.html"
         if tpl.exists():
